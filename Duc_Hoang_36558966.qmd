@@ -1,6 +1,14 @@
 ---
-title: "Untitled"
-author: "Duc Hoang"
-format: html
+title: "Sustainable Energy for all (SE4ALL)"
+subtitle: "Assignment 1 - Statistical Thinking"
+author: "Duc Hoang - Student ID: 36558966"
+date: today
+format: 
+    html: 
+        toc: true
+        number-sections: true
+    pdf: 
+        toc: true
+        number-sections: true
 ---
 

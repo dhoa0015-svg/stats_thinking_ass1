@@ -10,5 +10,86 @@ format:
     pdf: 
         toc: true
         number-sections: true
+editor: visual
+execute: 
+  warning: false
+  message: false
+
 ---
 
+```{r}
+#| label: Run library
+#| message: false
+#| echo: false
+ 
+library(tidyverse)
+```
+
+## Task 1
+
+### Is the data tidy ?
+```{r}
+#| label: Read the dataset into report - EDA Steps 
+#| message: false
+#| output: false
+
+# Parse 'csv' dataset into the report
+df <- read_csv(here::here("data/energy.csv"))
+
+# EDA steps for investigating 
+glimpse(df)
+str(df)
+dim(df)
+```
+
+In order to be considered as tidy data, the dataset must comply the following rules:
+- Each variable form one column
+- Each observation forms a row
+- Each type of observational unit forms a table
+
+The `energy.csv` dataset is mostly consider tidy since data have shown no abtraction to the rules above. Each column holds a single variable and each row a single observation. No values are hiding in the column headers and no cell packs two variables together. 
+
+```{r}
+#| label: Duplication Test - if the output present 0 row, the dataset has no duplication
+df |> count(Country_Code, Year) |> filter(n > 1)
+```
+
+Each row is a unique show no duplicate, with the unique key of each row is a combination of 2 variables: `Country_Code` and `Year`
+
+### Dataset Overview
+
+The dataset consists of *54 columns* and *5271 rows*, containing 251 reporting entities over 21 years period (from 1990 to 2010), a fully balanced panel with no duplicate country-year combinations. 
+
+**Observation:** one row of the dataset represents a single reporting entity's energy profile in a single year, spanning 1990–2010; the reporting entities in this dataset are mostly nations and group of regions.
+
+**Variables:** There are 4 identifier variable used for notify entities and create distinct records, the rest are measures which explains the overall of energy access, total supply and consumption, consumption by renewable source (in TJ and as a share of TFEC), energy intensity and efficiency measures, and Divisia decomposition indices. 
+
+**Dataset Structural:**
+
+- Each column data format is correct. Most of the measures are saved as numeric (`dbl`), except for `Primary energy intensity -Compound Annual Growth Rate (%)`, which has `lgl` data type. Surprisingly, this variable is entirely empty and carries no information. This brings me to a suspicion that the logical type is a symptom of the emptiness, not a separate problem. Hence, this variable should be dropped since it carries no information.
+
+- The first column is unnamed and contains a list of number starting from 1 counting to the end of the dataset. This shows the row index and should be dropped since it serves no purpose as the primary key, but also unnecessary for the analysis pipeline.
+
+- Missingness is severe and structured rather than random. Most of measure variables are only reported in benchmark years (roughly 1990, 2000, 2010), so 87-96% of those cells are empty.
+
+- Variable names are informative where each measure carries its unit (TJ, GWh, GW, %).
+
+## Task 2
+
+`largest_ppl_countries_elec` is a filtered tibble represents electricity (% of total population) for India, China, the United States, Indonesia and Australia, keeping only `country`, `year`, and `access`. Filtering on `Country_Code` avoids the aggregate entities, and `year` stays numeric for plotting. Access to electricity is only reported in 1990, 2000 and 2010, so each country contributes three observations. The empty rows carry no information and would be dropped when parsing into `ggplot()`. Therefore, `Electricity_Access` filters out any `NA` value observations.
+
+```{r}
+#| label: Electricity access tibble
+largest_ppl_countries_elec <- df |> 
+    filter(Country_Code %in% c("AUS", "CHN", "IND", "IDN", "USA")) |> 
+    select(
+        Country_Name,
+        Year,
+        Electricity_Access = `Access to electricity (% of total population)`
+    ) |> 
+    filter(!is.na(Electricity_Access))
+
+largest_ppl_countries_elec
+```
+
+## Task 3

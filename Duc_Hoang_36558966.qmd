@@ -23,6 +23,8 @@ execute:
 #| echo: false
  
 library(tidyverse)
+library(knitr)
+library(kableExtra)
 ```
 
 ## Task 1
@@ -86,10 +88,70 @@ largest_ppl_countries_elec <- df |>
         Country_Name,
         Year,
         Electricity_Access = `Access to electricity (% of total population)`
-    ) |> 
-    filter(!is.na(Electricity_Access))
+    ) 
+```
 
-largest_ppl_countries_elec
+```{r}
+#| label: tbl-elec
+#| tbl-cap: "Access to electricity (% of the total population) of 5 countries over 1990-2010 period"
+
+largest_ppl_countries_elec |>
+  kable() |>
+  kable_styling() |>
+  scroll_box(height = "300px")
 ```
 
 ## Task 3
+
+The plot is based on 105 rows of data, with the `Year` on the x-axis and `access to electricity (% of total population)` on the y-axis, and a seperate color for each of the five countries. Although code tool for line plotting has been used (`geom_line`), there are still no lines shown in the plot but rather 15 isoloated points, clustered at 1990, 2000, and 2010. This happens because variables in the filtered dataset records only 15 of the 21-year period over 5 countries, so that there are no consecutive observation for R to connect forming a line. R also returns a **warning** that 90 rows containing missing values were removed.
+
+Interpreting the plot, there are two groups visible among the points. Australia and the United States sit at 100% at all three dates, having already reached universal access before 1990. China begins at roughly 94% and reaches near-universal access by 2010. India and Indonesia start much lower, around 51% and 67% respectively, and rise substantially, to roughly 75% and 94%.
+
+```{r}
+#| label: fig-elec-access
+#| fig-cap: "Access to electricity (% of total population) of 5 countries over 1990–2010 period. Individual data points are displayed for each country, as there are only three years of data available per nation."
+#| warning: true
+#| message: true
+
+ggplot(largest_ppl_countries_elec,
+       aes(x = Year, y = Electricity_Access, colour = Country_Name)) +
+  geom_line() +
+  geom_point() +
+  labs(
+    x = "Year",
+    y = "Access to electricity (% of total population)",
+    colour = "Country"
+  ) +
+  theme_minimal()
+```
+
+## Task 4
+
+In producing the plot @fig-elec-access, the warning message does pop up due to plotting the unfiltered data produces a warning that 90 rows were removed because they contain missing values.
+
+Specifically, the cause is the structured missingness in `Electricity_Access`. The variable is recorded in only three years 1990, 2000 and 2010; there are NO records for **1991–1999** or **2001–2009**. This pattern is identical across all five countries, so each contributes 18 missing rows out of 21, giving 90 missing rows in total and only 15 non-missing values (three per country) from the 105 rows passed to `ggplot()`.
+
+The most crucial drawbacks from this is that these three observations are snapshots of levels at three dates, not a trajectory. This means that even when missing values are filtered out, the connecting segments are interpolation drawn by `geom_line()`, indicating net change between measurement years but present nothing about the trend taken within each decade. 
+
+To be more precise, because the data for all five countries only aligns across three specific years, my comparison is limited to those exact dates. Without continuous data, I cannot claim that any country improved gradually, nor can I identify plateaus, accelerations, reversals, or the fastest periods of progress within a given decade.
+
+```{r}
+#| label: fig-elec-access-fitered
+#| fig-cap: "Access to electricity (% of total population) of 5 countries over 1990–2010 period. This plot has filtered out all missing values from the dataset. The graph only shows lines connecting three specific data points for each country."
+#| warning: true
+#| message: true
+
+filtered_missing_df <- largest_ppl_countries_elec |>
+  filter(!is.na(Electricity_Access))
+
+ggplot(filtered_missing_df,
+       aes(x = Year, y = Electricity_Access, colour = Country_Name)) +
+  geom_line() +
+  geom_point() +
+  labs(
+    x = "Year",
+    y = "Access to electricity (% of total population)",
+    colour = "Country"
+  ) +
+  theme_minimal()
+```

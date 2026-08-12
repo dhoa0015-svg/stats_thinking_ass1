@@ -9,6 +9,8 @@ format:
         number-sections: true
     pdf: 
         toc: true
+        toc-title: "Table of contents"
+        documentclass: article
         number-sections: true
 editor: visual
 execute: 
@@ -27,6 +29,8 @@ library(knitr)
 library(kableExtra)
 ```
 
+{{< pagebreak >}}
+
 ## Data Assessment
 
 ### Is the data tidy ?
@@ -43,7 +47,7 @@ glimpse(df)
 str(df)
 dim(df)
 ```
-quarto
+
 
 The `energy.csv` dataset comes from the World Bank's Sustainable Energy for All (SE4ALL) database, which provides country-level historical data supporting the UN initiative launched in 2010.
 
@@ -99,6 +103,7 @@ largest_ppl_countries_elec <- df |>
 ```{r}
 #| label: tbl-elec
 #| tbl-cap: "Access to electricity (% of the total population) of 5 countries over 1990-2010 period"
+#| eval: false
 
 largest_ppl_countries_elec |>
   kable() |>

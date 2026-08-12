@@ -155,3 +155,59 @@ ggplot(filtered_missing_df,
   ) +
   theme_minimal()
 ```
+
+## Task 5
+
+`set.seed()` was called with my student ID before sampling so the draw is reproducible across renders. Aggregate entities were excluded from the sampling frame, leaving only individual countries. The draw returned **Ghana**.
+
+``` {r}
+#| output: true
+
+set.seed(36558966)   # seed was set to my student ID
+
+random_country <- df |>
+  distinct(Country_Name) |>
+  slice_sample(n = 1) |>
+  pull(Country_Name)
+
+random_country
+```
+
+## Task 6
+
+The same plot was produced for Ghana as for above figures. As with the five countries above, the variable is recorded only in 1990, 2000 and 2010, so the figure shows three points and the limitations set out in Tasks 3 and 4 apply unchanged: these are levels at three dates, not a trajectory, and nothing can be said about the path between them.
+
+According to @fig-random-country, Ghana begins the period with substantially lower coverage than any of the five countries examined earlier, starting at only around 30% in 1990, compared with India's 51% at the low end of that group. 
+
+Access then roughly doubles across the two decades, reaching about 45% by 2000 and 60% by 2010. This is the largest improvement of the six countries being examined. Even so, Ghana finishes the period below where India started, with around 40% of its population still without access in 2010, while China and Indonesia had reached national coverage. Ghana therefore demonstrates that while the most disadvantaged countries often improve the fastest, converging from such a low starting point still leaves a massive absolute shortfall twenty years later.
+
+```{r}
+#| label: fig-random-country
+#| fig-cap: "Access to electricity (% of total population) of Ghana, during the period of 1990–2010"
+
+sampled_elec <- df |>
+  filter(Country_Name == random_country) |>
+  select(
+    Country_Name,
+    Year,
+    Electricity_Access = `Access to electricity (% of total population)`
+  ) |> 
+    filter(!is.na(Electricity_Access))
+
+ggplot(sampled_elec, aes(x = Year, y = Electricity_Access)) +
+  geom_line() +
+  geom_point() +
+  labs(x = "Year",
+       y = "Access to electricity (% of total population)") +
+  theme_minimal()
+```
+
+## Task 7
+
+**Conclusion on the subject:**
+
+An analysis of these six nations reveals a clear divide: countries with high initial baselines (Australia, the United States, and China) secured the *“Sustainable Energy for all (SE4ALL)” initiative* long before 2030, whereas India, Indonesia, and Ghana continued to face substantial deficits as of 2010. 
+
+While historical figures suggest Indonesia may reach universal access by 2030, India and Ghana's 1990–2010 growth rates are insufficient to close their respective gaps. 
+
+However, the utility of this data for understanding global trends is highly limited by methodological constraint: five of the six were selected for population size rather than sampled at random, the group excludes the small and low-income countries where access gaps are most severe, and with observations only at 1990, 2000 and 2010 any rate of progress is a decadal average that may not have continued after the data ends.

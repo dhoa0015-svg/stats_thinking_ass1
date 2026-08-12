@@ -90,17 +90,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#task-1" id="toc-task-1" class="nav-link active" data-scroll-target="#task-1"><span class="header-section-number">1</span> Task 1</a>
+  <li><a href="#data-assessment" id="toc-data-assessment" class="nav-link active" data-scroll-target="#data-assessment"><span class="header-section-number">1</span> Data Assessment</a>
   <ul class="collapse">
   <li><a href="#is-the-data-tidy" id="toc-is-the-data-tidy" class="nav-link" data-scroll-target="#is-the-data-tidy"><span class="header-section-number">1.1</span> Is the data tidy ?</a></li>
   <li><a href="#dataset-overview" id="toc-dataset-overview" class="nav-link" data-scroll-target="#dataset-overview"><span class="header-section-number">1.2</span> Dataset Overview</a></li>
   </ul></li>
-  <li><a href="#task-2" id="toc-task-2" class="nav-link" data-scroll-target="#task-2"><span class="header-section-number">2</span> Task 2</a></li>
-  <li><a href="#task-3" id="toc-task-3" class="nav-link" data-scroll-target="#task-3"><span class="header-section-number">3</span> Task 3</a></li>
-  <li><a href="#task-4" id="toc-task-4" class="nav-link" data-scroll-target="#task-4"><span class="header-section-number">4</span> Task 4</a></li>
-  <li><a href="#task-5" id="toc-task-5" class="nav-link" data-scroll-target="#task-5"><span class="header-section-number">5</span> Task 5</a></li>
-  <li><a href="#task-6" id="toc-task-6" class="nav-link" data-scroll-target="#task-6"><span class="header-section-number">6</span> Task 6</a></li>
-  <li><a href="#task-7" id="toc-task-7" class="nav-link" data-scroll-target="#task-7"><span class="header-section-number">7</span> Task 7</a></li>
+  <li><a href="#data-extraction" id="toc-data-extraction" class="nav-link" data-scroll-target="#data-extraction"><span class="header-section-number">2</span> Data Extraction</a></li>
+  <li><a href="#visualize-electricity-access" id="toc-visualize-electricity-access" class="nav-link" data-scroll-target="#visualize-electricity-access"><span class="header-section-number">3</span> Visualize electricity access</a></li>
+  <li><a href="#missingness-of-values-and-their-effect-on-interpretation" id="toc-missingness-of-values-and-their-effect-on-interpretation" class="nav-link" data-scroll-target="#missingness-of-values-and-their-effect-on-interpretation"><span class="header-section-number">4</span> Missingness of values and their effect on interpretation</a></li>
+  <li><a href="#random-sampling" id="toc-random-sampling" class="nav-link" data-scroll-target="#random-sampling"><span class="header-section-number">5</span> Random sampling</a></li>
+  <li><a href="#electricity-access-in-ghana" id="toc-electricity-access-in-ghana" class="nav-link" data-scroll-target="#electricity-access-in-ghana"><span class="header-section-number">6</span> Electricity access in Ghana</a></li>
+  <li><a href="#sustainable-energy-for-all-se4all-initiative" id="toc-sustainable-energy-for-all-se4all-initiative" class="nav-link" data-scroll-target="#sustainable-energy-for-all-se4all-initiative"><span class="header-section-number">7</span> Sustainable Energy for all (SE4ALL) initiative</a></li>
   </ul>
 <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="Duc_Hoang_36558966.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
 </div>
@@ -138,8 +138,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="task-1" class="level2" data-number="1">
-<h2 data-number="1" class="anchored" data-anchor-id="task-1"><span class="header-section-number">1</span> Task 1</h2>
+<section id="data-assessment" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="data-assessment"><span class="header-section-number">1</span> Data Assessment</h2>
 <section id="is-the-data-tidy" class="level3" data-number="1.1">
 <h3 data-number="1.1" class="anchored" data-anchor-id="is-the-data-tidy"><span class="header-section-number">1.1</span> Is the data tidy ?</h3>
 <div class="cell">
@@ -151,6 +151,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(df)</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>quarto</p>
+<p>The <code>energy.csv</code> dataset comes from the World Bank’s Sustainable Energy for All (SE4ALL) database, which provides country-level historical data supporting the UN initiative launched in 2010.</p>
 <p>In order to be considered as tidy data, the dataset must comply the following rules: - Each variable form one column - Each observation forms a row - Each type of observational unit forms a table</p>
 <p>The <code>energy.csv</code> dataset is mostly consider tidy since data have shown no abtraction to the rules above. Each column holds a single variable and each row a single observation. No values are hiding in the column headers and no cell packs two variables together.</p>
 <div class="cell">
@@ -170,14 +172,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Dataset Structural:</strong></p>
 <ul>
 <li><p>Each column data format is correct. Most of the measures are saved as numeric (<code>dbl</code>), except for <code>Primary energy intensity -Compound Annual Growth Rate (%)</code>, which has <code>lgl</code> data type. Surprisingly, this variable is entirely empty and carries no information. This brings me to a suspicion that the logical type is a symptom of the emptiness, not a separate problem. Hence, this variable should be dropped since it carries no information.</p></li>
+<li><p>The dataset records time dimension in long format, where years run down the <code>Year</code> column rather than across as headers.</p></li>
 <li><p>The first column is unnamed and contains a list of number starting from 1 counting to the end of the dataset. This shows the row index and should be dropped since it serves no purpose as the primary key, but also unnecessary for the analysis pipeline.</p></li>
 <li><p>Missingness is severe and structured rather than random. Most of measure variables are only reported in benchmark years (roughly 1990, 2000, 2010), so 87-96% of those cells are empty.</p></li>
 <li><p>Variable names are informative where each measure carries its unit (TJ, GWh, GW, %).</p></li>
 </ul>
 </section>
 </section>
-<section id="task-2" class="level2" data-number="2">
-<h2 data-number="2" class="anchored" data-anchor-id="task-2"><span class="header-section-number">2</span> Task 2</h2>
+<section id="data-extraction" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="data-extraction"><span class="header-section-number">2</span> Data Extraction</h2>
 <p><code>largest_ppl_countries_elec</code> is a filtered tibble represents electricity (% of total population) for India, China, the United States, Indonesia and Australia, keeping only <code>country</code>, <code>year</code>, and <code>access</code>. Filtering on <code>Country_Code</code> avoids the aggregate entities, and <code>year</code> stays numeric for plotting. Access to electricity is only reported in 1990, 2000 and 2010, so each country contributes three observations. The empty rows carry no information and would be dropped when parsing into <code>ggplot()</code>. Therefore, <code>Electricity_Access</code> filters out any <code>NA</code> value observations.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>largest_ppl_countries_elec <span class="ot">&lt;-</span> df <span class="sc">|&gt;</span> </span>
@@ -744,8 +747,8 @@ Table&nbsp;1: Access to electricity (% of the total population) of 5 countries o
 </div>
 </div>
 </section>
-<section id="task-3" class="level2" data-number="3">
-<h2 data-number="3" class="anchored" data-anchor-id="task-3"><span class="header-section-number">3</span> Task 3</h2>
+<section id="visualize-electricity-access" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="visualize-electricity-access"><span class="header-section-number">3</span> Visualize electricity access</h2>
 <p>The plot is based on 105 rows of data, with the <code>Year</code> on the x-axis and <code>access to electricity (% of total population)</code> on the y-axis, and a seperate color for each of the five countries. Although code tool for line plotting has been used (<code>geom_line()</code>), there are still no lines shown in the plot but rather 15 isoloated points, clustered at 1990, 2000, and 2010. This happens because variables in the filtered dataset records only 15 of the 21-year period over 5 countries, so that there are no consecutive observation for R to connect forming a line.</p>
 <p>To improve the clarity of the plot, the <code>geom_point()</code> function was applied. This generated a warning in R that 90 rows with missing values were excluded. Consequently, the previously empty plot was populated with a visible cluster of points.</p>
 <p>Interpreting the plot, there are two groups visible among the points. Australia and the United States sit at 100% at all three dates, having already reached universal access before 1990. China begins at roughly 94% and reaches near-universal access by 2010. India and Indonesia start much lower, around 51% and 67% respectively, and rise substantially, to roughly 75% and 94%.</p>
@@ -778,8 +781,8 @@ Figure&nbsp;1: Access to electricity (% of total population) of 5 countries over
 </div>
 </div>
 </section>
-<section id="task-4" class="level2" data-number="4">
-<h2 data-number="4" class="anchored" data-anchor-id="task-4"><span class="header-section-number">4</span> Task 4</h2>
+<section id="missingness-of-values-and-their-effect-on-interpretation" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="missingness-of-values-and-their-effect-on-interpretation"><span class="header-section-number">4</span> Missingness of values and their effect on interpretation</h2>
 <p>In producing the plot <a href="#fig-elec-access" class="quarto-xref">Figure&nbsp;1</a>, the warning message does pop up due to plotting the unfiltered data produces a warning that 90 rows were removed because they contain missing values.</p>
 <p>Specifically, the cause is the structured missingness in <code>Electricity_Access</code>. The variable is recorded in only three years 1990, 2000 and 2010; there are NO records for <strong>1991–1999</strong> or <strong>2001–2009</strong>. This pattern is identical across all five countries, so each contributes 18 missing rows out of 21, giving 90 missing rows in total and only 15 non-missing values (three per country) from the 105 rows passed to <code>ggplot()</code>.</p>
 <p>The most crucial drawbacks from this is that these three observations are snapshots of levels at three dates, not a trajectory. This means that even when missing values are filtered out, the connecting segments are interpolation drawn by <code>geom_line()</code>, indicating net change between measurement years but present nothing about the trend taken within each decade.</p>
@@ -812,8 +815,8 @@ Figure&nbsp;2: Access to electricity (% of total population) of 5 countries over
 </div>
 </div>
 </section>
-<section id="task-5" class="level2" data-number="5">
-<h2 data-number="5" class="anchored" data-anchor-id="task-5"><span class="header-section-number">5</span> Task 5</h2>
+<section id="random-sampling" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="random-sampling"><span class="header-section-number">5</span> Random sampling</h2>
 <p><code>set.seed()</code> was called with my student ID before sampling so the draw is reproducible across renders. Aggregate entities were excluded from the sampling frame, leaving only individual countries. The draw returned <strong>Ghana</strong>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">36558966</span>)   <span class="co"># seed was set to my student ID</span></span>
@@ -829,8 +832,8 @@ Figure&nbsp;2: Access to electricity (% of total population) of 5 countries over
 </div>
 </div>
 </section>
-<section id="task-6" class="level2" data-number="6">
-<h2 data-number="6" class="anchored" data-anchor-id="task-6"><span class="header-section-number">6</span> Task 6</h2>
+<section id="electricity-access-in-ghana" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="electricity-access-in-ghana"><span class="header-section-number">6</span> Electricity access in Ghana</h2>
 <p>The same plot was produced for Ghana as for above figures. As with the five countries above, the variable is recorded only in 1990, 2000 and 2010, so the figure shows three points and the limitations set out in Tasks 3 and 4 apply unchanged: these are levels at three dates, not a trajectory, and nothing can be said about the path between them.</p>
 <p>According to <a href="#fig-random-country" class="quarto-xref">Figure&nbsp;3</a>, Ghana begins the period with substantially lower coverage than any of the five countries examined earlier, starting at only around 30% in 1990, compared with India’s 51% at the low end of that group.</p>
 <p>Access then roughly doubles across the two decades, reaching about 45% by 2000 and 60% by 2010. This is the largest improvement of the six countries being examined. Even so, Ghana finishes the period below where India started, with around 40% of its population still without access in 2010, while China and Indonesia had reached national coverage. Ghana therefore demonstrates that while the most disadvantaged countries often improve the fastest, converging from such a low starting point still leaves a massive absolute shortfall twenty years later.</p>
@@ -864,8 +867,8 @@ Figure&nbsp;3: Access to electricity (% of total population) of Ghana, during th
 </div>
 </div>
 </section>
-<section id="task-7" class="level2" data-number="7">
-<h2 data-number="7" class="anchored" data-anchor-id="task-7"><span class="header-section-number">7</span> Task 7</h2>
+<section id="sustainable-energy-for-all-se4all-initiative" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="sustainable-energy-for-all-se4all-initiative"><span class="header-section-number">7</span> Sustainable Energy for all (SE4ALL) initiative</h2>
 <p><strong>Conclusion on the subject:</strong></p>
 <p>An analysis of these six nations reveals a clear divide: countries with high initial baselines (Australia, the United States, and China) secured the <em>“Sustainable Energy for all (SE4ALL)” initiative</em> long before 2030, whereas India, Indonesia, and Ghana continued to face substantial deficits as of 2010.</p>
 <p>While historical figures suggest Indonesia may reach universal access by 2030, India and Ghana’s 1990–2010 growth rates are insufficient to close their respective gaps.</p>

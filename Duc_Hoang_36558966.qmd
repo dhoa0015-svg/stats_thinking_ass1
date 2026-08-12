@@ -27,7 +27,7 @@ library(knitr)
 library(kableExtra)
 ```
 
-## Task 1
+## Data Assessment
 
 ### Is the data tidy ?
 ```{r}
@@ -43,6 +43,9 @@ glimpse(df)
 str(df)
 dim(df)
 ```
+quarto
+
+The `energy.csv` dataset comes from the World Bank's Sustainable Energy for All (SE4ALL) database, which provides country-level historical data supporting the UN initiative launched in 2010.
 
 In order to be considered as tidy data, the dataset must comply the following rules:
 - Each variable form one column
@@ -70,13 +73,15 @@ The dataset consists of *54 columns* and *5271 rows*, containing 251 reporting e
 
 - Each column data format is correct. Most of the measures are saved as numeric (`dbl`), except for `Primary energy intensity -Compound Annual Growth Rate (%)`, which has `lgl` data type. Surprisingly, this variable is entirely empty and carries no information. This brings me to a suspicion that the logical type is a symptom of the emptiness, not a separate problem. Hence, this variable should be dropped since it carries no information.
 
+- The dataset records time dimension in long format, where years run down the `Year` column rather than across as headers.
+
 - The first column is unnamed and contains a list of number starting from 1 counting to the end of the dataset. This shows the row index and should be dropped since it serves no purpose as the primary key, but also unnecessary for the analysis pipeline.
 
 - Missingness is severe and structured rather than random. Most of measure variables are only reported in benchmark years (roughly 1990, 2000, 2010), so 87-96% of those cells are empty.
 
 - Variable names are informative where each measure carries its unit (TJ, GWh, GW, %).
 
-## Task 2
+## Data Extraction
 
 `largest_ppl_countries_elec` is a filtered tibble represents electricity (% of total population) for India, China, the United States, Indonesia and Australia, keeping only `country`, `year`, and `access`. Filtering on `Country_Code` avoids the aggregate entities, and `year` stays numeric for plotting. Access to electricity is only reported in 1990, 2000 and 2010, so each country contributes three observations. The empty rows carry no information and would be dropped when parsing into `ggplot()`. Therefore, `Electricity_Access` filters out any `NA` value observations.
 
@@ -101,7 +106,7 @@ largest_ppl_countries_elec |>
   scroll_box(height = "300px")
 ```
 
-## Task 3
+## Visualize electricity access
 
 The plot is based on 105 rows of data, with the `Year` on the x-axis and `access to electricity (% of total population)` on the y-axis, and a seperate color for each of the five countries. Although code tool for line plotting has been used (`geom_line()`), there are still no lines shown in the plot but rather 15 isoloated points, clustered at 1990, 2000, and 2010. This happens because variables in the filtered dataset records only 15 of the 21-year period over 5 countries, so that there are no consecutive observation for R to connect forming a line. 
 
@@ -127,7 +132,7 @@ ggplot(largest_ppl_countries_elec,
   theme_minimal()
 ```
 
-## Task 4
+## Missingness of values and their effect on interpretation
 
 In producing the plot @fig-elec-access, the warning message does pop up due to plotting the unfiltered data produces a warning that 90 rows were removed because they contain missing values.
 
@@ -158,7 +163,7 @@ ggplot(filtered_missing_df,
   theme_minimal()
 ```
 
-## Task 5
+## Random sampling
 
 `set.seed()` was called with my student ID before sampling so the draw is reproducible across renders. Aggregate entities were excluded from the sampling frame, leaving only individual countries. The draw returned **Ghana**.
 
@@ -175,7 +180,7 @@ random_country <- df |>
 random_country
 ```
 
-## Task 6
+## Electricity access in Ghana
 
 The same plot was produced for Ghana as for above figures. As with the five countries above, the variable is recorded only in 1990, 2000 and 2010, so the figure shows three points and the limitations set out in Tasks 3 and 4 apply unchanged: these are levels at three dates, not a trajectory, and nothing can be said about the path between them.
 
@@ -204,7 +209,7 @@ ggplot(sampled_elec, aes(x = Year, y = Electricity_Access)) +
   theme_minimal()
 ```
 
-## Task 7
+## Sustainable Energy for all (SE4ALL) initiative
 
 **Conclusion on the subject:**
 

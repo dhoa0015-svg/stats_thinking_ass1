@@ -11,6 +11,9 @@ format:
         toc: true
         toc-title: "Table of contents"
         documentclass: article
+        include-before-body:
+            text: |
+                \newpage
         number-sections: true
 editor: visual
 execute: 
